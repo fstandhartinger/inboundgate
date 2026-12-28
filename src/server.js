@@ -303,7 +303,8 @@ async function mailLink(id, lang, isWelcome) {
 // ---------- routing ----------
 async function handle(req, res) {
   const url = new URL(req.url, 'http://x');
-  const p = decodeURIComponent(url.pathname).replace(/(.)\/+$/, '$1');
+  let p;
+  try { p = decodeURIComponent(url.pathname).replace(/(.)\/+$/, '$1'); } catch { throw new HttpError(400, 'bad_path', 'This address is not valid.'); }
   if (p === '/healthz') { await q('SELECT 1'); return json(res, 200, { ok: true }); }
   if (p.startsWith('/hook/')) return hook(req, res, p.slice(6));
   if (p.startsWith('/api/')) {
