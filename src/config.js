@@ -1,0 +1,26 @@
+const env = process.env;
+export const cfg = {
+  port: +(env.PORT || 8080),
+  base: (env.BASE_URL || 'http://localhost:8080').replace(/\/$/, ''),
+  dbUrl: env.DATABASE_URL || '',
+  apiUrl: env.S1_API_URL || 'https://api.decisionmodels.io/v1/systemone',
+  apiKey: env.S1_API_KEY || '',
+  model: 'reax-1.5',
+  appSecret: env.APP_SECRET || '',
+  stripeKey: env.STRIPE_SECRET_KEY || '',
+  prices: { pro: env.STRIPE_PRICE_PRO || '', agency: env.STRIPE_PRICE_AGENCY || '' },
+  portalCfg: env.STRIPE_PORTAL_CONFIGURATION || '',
+  resendKey: env.RESEND_API_KEY || '',
+  mailFrom: env.MAIL_FROM || 'InboundGate by Decision Models <login@mail.decisionmodels.io>',
+  hubspotUrl: env.HUBSPOT_API_URL || 'https://api.hubapi.com',
+  internalToken: env.INTERNAL_TOKEN || '',
+  allowPrivateDest: env.ALLOW_PRIVATE_DEST === '1',
+  prod: env.NODE_ENV === 'production',
+};
+export const PLANS = {
+  free: { leads: 50, gates: 1 },
+  pro: { leads: 5000, gates: 3, eur: 39 },
+  agency: { leads: 30000, gates: 25, eur: 119 },
+};
+export const TERMS_VERSION = '1.0';
+export const DPA_VERSION = '1.0';

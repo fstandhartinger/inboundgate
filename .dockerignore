@@ -1,0 +1,6 @@
+node_modules
+.env*
+*.log
+.heavy-run
+test
+.git
