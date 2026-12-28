@@ -40,6 +40,7 @@ const files = new Map([
   ['/robots.txt', pack(`User-agent: *\nAllow: /\nDisallow: /app\nDisallow: /de/app\nDisallow: /api/\nDisallow: /hook/\n\nSitemap: ${cfg.base}/sitemap.xml\n`, 'text/plain; charset=utf-8')],
   ['/llms.txt', pack(`# InboundGate\n\n> ${T.en.meta.desc}\n\n${T.en.hero.sub}\n\n- Free: ${PLANS.free.leads} leads a month. Pro: EUR 39 a month, 5,000 leads. Agency: EUR 119 a month, 30,000 leads. Prices exclude VAT. For businesses.\n- Webhook in, JSON out: route, probabilities for ICP fit, buying intent and spam or student, and the original sentence as evidence.\n- Lead text is processed in the EU and not stored.\n\n${indexed.filter(([u]) => !u.startsWith('/de')).map(([u]) => `- ${cfg.base}${u}`).join('\n')}\n`, 'text/plain; charset=utf-8')],
 ]);
+files.set('/146fd41865cfbdc85c601e43832455ca.txt', pack('146fd41865cfbdc85c601e43832455ca', 'text/plain; charset=utf-8')); // public IndexNow ownership file
 const TYPES = { css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', woff2: 'font/woff2', txt: 'text/plain; charset=utf-8', json: 'application/json' };
 for (const f of fs.readdirSync(new URL('../public/', import.meta.url))) {
   const x = pack(fs.readFileSync(new URL('../public/' + f, import.meta.url)), TYPES[f.split('.').pop()] || 'application/octet-stream');
