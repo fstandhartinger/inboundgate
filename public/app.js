@@ -26,6 +26,7 @@
   const list = $('#msgs'), icp = $('#icp'), status = $('#status'), go = $('#go'), next = $('#next'), add = $('#add');
   let mode = 'saas', touched = false, seq = 0;
   const fit = (t) => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 320) + 'px'; };
+  const fitAll = () => [icp, ...$$('textarea', list)].forEach(fit); // again once the font is there or the width changes
   const syncRows = () => { const n = list.children.length; add.hidden = n >= 5; $$('.x', list).forEach((x) => { x.hidden = n < 2; }); };
   const reset = (li) => { const r = $('.res', li); r.hidden = true; r.replaceChildren(); li.className = 'msg'; };
   function row(text = '') {
@@ -37,6 +38,9 @@
   list.addEventListener('input', (e) => { fit(e.target); reset(e.target.closest('li')); touched = true; });
   list.addEventListener('click', (e) => { if (e.target.closest('.x') && list.children.length > 1) { e.target.closest('li').remove(); syncRows(); } });
   icp.addEventListener('input', () => { fit(icp); });
+  let rt;
+  document.fonts?.ready.then(fitAll);
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fitAll, 120); });
   add.addEventListener('click', () => { const li = row(); list.append(li); syncRows(); $('textarea', li).focus(); });
   $('#clear').addEventListener('click', () => { fill(['']); touched = true; const g = $('.herogo'); if (g) g.textContent = u.run; $('textarea', list).focus(); });
   $$('[data-preset]').forEach((b) => b.addEventListener('click', () => {

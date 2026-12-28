@@ -46,6 +46,7 @@ test('long sentences and long leads: nothing is dropped silently', () => {
   const a = segments([{ label: 'message', value: long }]);
   assert.ok(a.length > 4 && !a.truncated && a.every((x) => x.quote.length <= 340)); assert.equal(a.map((x) => x.quote).join(' '), long.trim()); assert.match(a.at(-1).quote, /20,000 euros$/);
   const lines = segments([{ label: 'message', value: Array.from({ length: 190 }, (_, i) => `Line number ${i} of a list`).join('\n') }]);
-  assert.equal(lines.length, 48); assert.match(lines.at(-1).text, /number 189/);
+  assert.ok(lines.length <= 48); assert.match(lines.at(-1).quote, /number 189/); assert.ok(lines.every((x) => x.quote.length < 400));
+  assert.equal(lines.map((x) => x.quote).join(' ').match(/number/g).length, 190);
   assert.equal(segments([{ label: 'message', value: 'word '.repeat(4000) }]).truncated, true);
 });

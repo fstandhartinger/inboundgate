@@ -84,11 +84,19 @@ export function segments(fields, max = 48) {
     for (const x of parts.flatMap((p) => pieces(p.trim()))) {
       if (size + x.length > MAX_TEXT) { out.truncated = true; return out; }
       size += x.length;
-      if (out.length >= max) out[out.length - 1].text += ' ' + mask(x); // keep everything, glue the overflow to the last line
-      else out.push({ text: lbl + mask(x), quote: x });
+      out.push({ text: lbl + mask(x), quote: x });
     }
   }
+  for (let limit = 200; out.length > max; limit += 100) join(out, limit); // too many lines: neighbours move together, each still with its own quote
   return out;
+}
+function join(out, limit) {
+  let n = 0;
+  for (let i = 1; i < out.length; i++) {
+    const a = out[n], b = out[i];
+    if (a.quote.length + b.quote.length < limit) { a.text += ' ' + b.text; a.quote += ' ' + b.quote; } else out[++n] = b;
+  }
+  out.length = n + 1;
 }
 export function emailOf(fields) {
   const f = fields.find((x) => /e-?mail/i.test(x.label) && /@/.test(x.value)) || fields.find((x) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.value.trim()));

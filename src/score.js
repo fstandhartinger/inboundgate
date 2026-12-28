@@ -79,7 +79,7 @@ export async function scoreLead({ icp, fields, thresholds }) {
   const seg = segments(fields);
   if (!seg.length) return null;
   const message = seg.map((s) => s.text);
-  const lines = Object.fromEntries(message.map((m, i) => [`line_${i + 1}`, m.slice(0, 400)]));
+  const lines = Object.fromEntries(message.map((m, i) => [`line_${i + 1}`, m.slice(0, 700)]));
   const quoteQ = (what) => ({ type: 'choice', instructions: what, criteria: { ...lines, none: NONE } });
   const state = { ideal_customer: icp, message: message.join('\n') };
   const [a, b] = await Promise.all([
