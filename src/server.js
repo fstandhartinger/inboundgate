@@ -79,7 +79,7 @@ function sourceOf(raw) {
   const s = String(raw || '').toLowerCase().slice(0, 200);
   if (!s) return 'direct';
   const host = s.replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#:]/)[0];
-  if (new URL(cfg.base).hostname === host) return 'direct';
+  if (new URL(cfg.base).hostname === host || cfg.oldHost === host) return 'direct';
   if (/^(google|bing|duckduckgo|ecosia|yahoo|startpage|qwant|search\.brave)\./.test(host)) return 'search';
   return host.replace(/[^a-z0-9._-]/g, '').slice(0, 40) || 'other';
 }
@@ -314,7 +314,7 @@ async function handle(req, res) {
     if (!fn) throw new HttpError(404, 'not_found', 'Not found.');
     let b = {};
     if (req.method === 'POST') {
-      if (!/^application\/json/i.test(req.headers['content-type'] || '') || (req.headers.origin && req.headers.origin !== cfg.base)) throw new HttpError(403, 'forbidden', 'Forbidden.');
+      if (!/^application\/json/i.test(req.headers['content-type'] || '') || (req.headers.origin && req.headers.origin !== cfg.base && req.headers.origin !== `https://${cfg.oldHost}`)) throw new HttpError(403, 'forbidden', 'Forbidden.');
       try { b = JSON.parse((await readBody(req, 65_536)) || '{}') || {}; } catch (e) { throw e instanceof HttpError ? e : new HttpError(400, 'bad_json', 'The body is not valid JSON.'); }
     }
     b.lang = req.headers['x-lang'] === 'de' ? 'de' : 'en';
@@ -331,6 +331,10 @@ async function handle(req, res) {
     let state = 'pending';
     try { const s = await syncSession(url.searchParams.get('session_id') || ''); if (s) { state = 'ok'; if (s.fresh) track(mailLink(s.fresh, lang, true).catch(() => log('mail.error'))); } } catch { /* the minute sync picks it up */ }
     res.writeHead(303, { ...SEC, location: `${path(lang, '/app')}?welcome=${state}`, 'cache-control': 'no-store' });
+    return res.end();
+  }
+  if (String(req.headers.host || '').split(':')[0].toLowerCase() === cfg.oldHost && !p.startsWith('/a/') && !(/^(\/de)?\/app$/.test(p) && cookies(req).ig)) {
+    res.writeHead(301, { ...SEC, location: cfg.base + url.pathname + url.search, 'cache-control': /\/app$/.test(p) ? 'no-store' : 'public, max-age=3600' });
     return res.end();
   }
   if (cfg.internalToken && url.searchParams.get('internal') === cfg.internalToken) {

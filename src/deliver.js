@@ -23,7 +23,7 @@ export function checkUrl(raw) {
   const host = u.hostname.replace(/^\[|\]$/g, '');
   if (u.protocol !== 'https:' || u.username || (u.port && u.port !== '443') || (net.isIP(host) && isPrivate(host)) || !host.includes('.') && !net.isIP(host))
     throw new HttpError(400, 'bad_url', 'Use a public https:// address.');
-  if (new URL(cfg.base).hostname === host) throw new HttpError(400, 'bad_url', 'The destination cannot be InboundGate itself.');
+  if (new URL(cfg.base).hostname === host || cfg.oldHost === host) throw new HttpError(400, 'bad_url', 'The destination cannot be InboundGate itself.');
   return u.href;
 }
 // The address is checked at connect time, so a changed DNS answer cannot point into a private network.

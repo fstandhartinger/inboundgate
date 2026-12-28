@@ -2,6 +2,7 @@ const env = process.env;
 export const cfg = {
   port: +(env.PORT || 8080),
   base: (env.BASE_URL || 'http://localhost:8080').replace(/\/$/, ''),
+  oldHost: 'leadintent.app.mintapis.com', // older public address: pages redirect (301); hooks, API, checkout return and signed-in gates are served there directly
   dbUrl: env.DATABASE_URL || '',
   apiUrl: env.S1_API_URL || 'https://api.decisionmodels.io/v1/systemone',
   apiKey: env.S1_API_KEY || '',

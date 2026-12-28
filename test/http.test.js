@@ -37,6 +37,17 @@ if (!DB) { test('http tests need TEST_DATABASE_URL', { skip: true }, () => {}); 
     for (const u of urls) { const r = await fetch(u), t = await r.text(); assert.equal(r.status, 200, u); assert.equal((t.match(/<h1/g) || []).length, 1, u); assert.match(t, new RegExp(`<link rel="canonical" href="${u}">`)); const ti = t.match(/<title>(.*?)<\/title>/)[1].replace(/&amp;/g, '&'); assert.ok(ti.length <= 62, `${ti.length} ${ti}`); const de = t.match(/name="description" content="(.*?)"/)[1]; assert.ok(de.length <= 200, `${de.length} ${u}`); assert.ok(!t.includes('undefined'), u); for (const j of t.matchAll(/ld\+json">(.*?)<\/script>/g)) JSON.parse(j[1]); }
     assert.equal((await call('GET', '/nope')).s, 404);
   });
+  test('older host redirects pages but serves api, hooks and signed-in gates', async () => {
+    const old = (m, path, h = {}) => new Promise((ok, no) => { const r = http.request({ host: '127.0.0.1', port: P, method: m, path, headers: { host: 'leadintent.app.mintapis.com', ...h } }, (x) => { x.resume(); ok({ s: x.statusCode, l: x.headers.location }); }); r.on('error', no); r.end(m === 'POST' ? '{}' : undefined); });
+    for (const x of ['/', '/de/app', '/app', '/privacy?a=1']) assert.deepEqual(await old('GET', x), { s: 301, l: B + x });
+    assert.equal((await old('GET', '/app', { cookie: 'ig=x' })).s, 200);
+    assert.equal((await old('GET', '/healthz')).s, 200);
+    assert.match((await old('GET', '/welcome?session_id=x')).l, /^\/app\?welcome=/);
+    assert.notEqual((await old('POST', '/hook/none')).s, 301);
+    const j = { 'content-type': 'application/json' };
+    assert.equal((await old('POST', '/api/score', { ...j, origin: 'https://leadintent.app.mintapis.com' })).s, 400);
+    assert.equal((await old('POST', '/api/score', { ...j, origin: 'https://evil.example' })).s, 403);
+  });
   test('demo validates input and needs a same-origin JSON call', async () => {
     assert.equal((await call('POST', '/api/score', { icp: 'short', messages: ['x'] })).d.error.code, 'bad_icp');
     assert.equal((await call('POST', '/api/score', { icp: ICP, messages: [' '] })).d.error.code, 'empty');

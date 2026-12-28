@@ -19,7 +19,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://leadintent.app.mintapis.com/hook/PASTE_YOUR_TOKEN",
+        "url": "https://inboundgate.decisionmodels.io/hook/PASTE_YOUR_TOKEN",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json.body) }}",
