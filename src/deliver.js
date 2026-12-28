@@ -89,12 +89,13 @@ export async function hubspotSetup(tok) {
     if (!(r.status < 300 || r.status === 409)) throw new HttpError(r.status === 403 ? 400 : 502, 'hubspot_error', `HubSpot refused the field "${label}" (status ${r.status}).`);
   }
 }
-const hubspotSync = (tok, email, d) => hs(tok, '/crm/v3/objects/contacts/batch/upsert', { inputs: [{ idProperty: 'email', id: email, properties: {
+// HubSpot's API description asks for every value as a string; status 207 means that the contact was not written.
+const hubspotSync = async (tok, email, d) => { const r = await hs(tok, '/crm/v3/objects/contacts/batch/upsert', { inputs: [{ idProperty: 'email', id: email, properties: {
   email, inboundgate_route: d.route,
-  ...(d.scores ? { inboundgate_icp_fit: Math.round(d.scores.icp_fit * 100), inboundgate_buying_intent: Math.round(d.scores.buying_intent * 100), inboundgate_not_a_lead: Math.round(d.scores.spam_or_student * 100) } : {}),
+  ...(d.scores ? { inboundgate_icp_fit: String(Math.round(d.scores.icp_fit * 100)), inboundgate_buying_intent: String(Math.round(d.scores.buying_intent * 100)), inboundgate_not_a_lead: String(Math.round(d.scores.spam_or_student * 100)) } : {}),
   inboundgate_evidence: [d.evidence?.intent, d.evidence?.sender].filter(Boolean).join('\n').slice(0, 2000),
   inboundgate_scored_at: d.scored_at,
-} }] });
+} }] }); return r.status === 207 ? { ...r, status: 422 } : r; };
 
 /** Sends the result onward after the response. The original lead lives only in memory until the last try. */
 export async function deliver({ decisionId, dest, hubspot, signKey, result, lead }) {

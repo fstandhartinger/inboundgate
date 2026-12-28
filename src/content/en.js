@@ -55,7 +55,7 @@ export default {
     p: 'List prices for the first plan that covers this job. Each of these tools does much more. If scoring and routing is all you need, you can stop paying for the rest.',
     head: ['Tool', 'First plan that fits', 'List price'],
     rows: [
-      ['InboundGate', 'Pro: 5,000 leads, webhook, HubSpot sync, your own customer profile', '€39 a month'],
+      ['InboundGate', 'Pro: 5,000 leads, webhook, HubSpot sync (beta), your own customer profile', '€39 a month'],
       ['Clay', 'Growth: the first plan with webhooks and CRM sync', '$446 a month billed annually, $495 monthly', 'https://www.clay.com/pricing'],
       ['HubSpot contact scoring', 'Marketing Hub Professional, plus $3,000 onboarding', 'from $800 a month billed annually, $890 monthly', 'https://www.hubspot.com/pricing/marketing/professional'],
     ],
@@ -81,7 +81,7 @@ export default {
     per: 'a month', net: 'plus VAT', free: 'Free',
     plans: {
       free: { name: 'Free', price: '€0', items: ['50 leads a month', '1 gate: a webhook with your own customer profile', 'Webhook answer with score, route and proof', 'Push to a webhook or Slack'], cta: 'Get a free webhook' },
-      pro: { name: 'Pro', price: '€39', items: ['5,000 leads a month', '3 gates, for example one per form', 'HubSpot sync to contact fields', 'Own thresholds and a target per route'], cta: 'Start Pro' },
+      pro: { name: 'Pro', price: '€39', items: ['5,000 leads a month', '3 gates, for example one per form', 'HubSpot sync to contact fields (beta)', 'Own thresholds and a target per route'], cta: 'Start Pro' },
       agency: { name: 'Agency', price: '€119', items: ['30,000 leads a month', '25 gates, one per client', 'A separate HubSpot portal for every gate', 'Everything in Pro'], cta: 'Start Agency' },
     },
     note: 'Cancel any time to the end of the month. VAT ID is accepted at checkout. For businesses only. By ordering you accept the <a href="/terms">Terms</a> and the <a href="/dpa">data processing agreement</a>.',
@@ -102,7 +102,7 @@ export default {
     ['What does a score of 90 % mean?', 'It is the probability the model gives to a statement such as “this sender matches the customer profile”. It is not a forecast that the deal closes. Use it to decide who gets a reply first.'],
     ['Which languages work?', 'We test English and German. Other languages can work, but we have not measured them.'],
     ['What happens if the scoring service is down?', 'You still get an answer: the lead is marked as unscored and routed to Review. If a target of yours does not respond, we try up to three times and then drop the message, because we store no lead text. So keep the original submission in your form tool.'],
-    ['Is there a HubSpot app?', 'HubSpot sync works today with a service key from your own HubSpot account, on every HubSpot plan that lets you create one. A listing in the HubSpot Marketplace is planned.'],
+    ['Is there a HubSpot app?', 'Not in the Marketplace yet. HubSpot sync is in beta and connects with a service key from your own HubSpot account. It is built to HubSpot’s published API description and tested against a simulation of it, not yet in a live HubSpot account. When you save the key, the contact fields are created right away, so you see at once whether it works for you.'],
     ['Can I use this for job applications or credit decisions?', 'No. InboundGate sorts business enquiries. It is not made for decisions about people, such as hiring, credit or insurance.'],
     ['How do I cancel?', 'Open My gates, choose Billing and cancel there. The plan runs to the end of the paid month, then you are back on Free.'],
   ],

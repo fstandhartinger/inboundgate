@@ -83,7 +83,7 @@ if (!DB) { test('http tests need TEST_DATABASE_URL', { skip: true }, () => {}); 
     const r = await call('POST', '/api/gate', { id: gate.id, icp: ICP, hot: 70, junk: 80, dest: { hot_sales: F + '/hot' }, hubspot: key }); assert.equal(r.d.gate.hubspot, true); assert.ok(!JSON.stringify(r.d).includes(key));
     assert.equal(got.filter((g) => g.url === '/crm/v3/properties/contacts').length, 6); got.length = 0;
     await fetch(gate.url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message: 'demo now', email: 'A@acme.example' }) });
-    const u = await wait(() => got.find((g) => g.url?.endsWith('/batch/upsert'))); const i = JSON.parse(u.body).inputs[0]; assert.equal(i.id, 'a@acme.example'); assert.equal(i.properties.inboundgate_icp_fit, 95); assert.ok(await wait(() => got.find((g) => g.url === '/hot')));
+    const u = await wait(() => got.find((g) => g.url?.endsWith('/batch/upsert'))); const i = JSON.parse(u.body).inputs[0]; assert.equal(i.id, 'a@acme.example'); assert.equal(i.properties.inboundgate_icp_fit, '95'); assert.ok(Object.values(i.properties).every((v) => typeof v === 'string')); assert.ok(await wait(() => got.find((g) => g.url === '/hot')));
     await pool.query(`UPDATE accounts SET plan='free'`); got.length = 0; await fetch(gate.url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ message: 'demo now', email: 'a@acme.example' }) }); await new Promise((x) => setTimeout(x, 300)); assert.ok(!got.some((g) => g.url === '/hot' || /crm/.test(g.url || '')));
   });
   test('other accounts cannot touch a gate; links open the account; deletion removes all', async () => {

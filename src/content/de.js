@@ -55,7 +55,7 @@ export default {
     p: 'Listenpreise des ersten Tarifs, der diese Aufgabe abdeckt. Jedes dieser Tools kann viel mehr. Wer nur bewerten und weiterleiten will, muss den Rest nicht mitbezahlen.',
     head: ['Tool', 'Erster passender Tarif', 'Listenpreis'],
     rows: [
-      ['InboundGate', 'Pro: 5.000 Leads, Webhook, HubSpot-Sync, eigenes Kundenprofil', '39 € im Monat'],
+      ['InboundGate', 'Pro: 5.000 Leads, Webhook, HubSpot-Sync (Beta), eigenes Kundenprofil', '39 € im Monat'],
       ['Clay', 'Growth: der erste Tarif mit Webhooks und CRM-Sync', '446 $ im Monat bei Jahreszahlung, monatlich 495 $', 'https://www.clay.com/pricing'],
       ['HubSpot Kontakt-Scoring', 'Marketing Hub Professional, dazu 3.000 $ Onboarding', 'ab 800 $ im Monat bei Jahreszahlung, monatlich 890 $', 'https://www.hubspot.com/pricing/marketing/professional'],
     ],
@@ -81,7 +81,7 @@ export default {
     per: 'im Monat', net: 'zzgl. USt.', free: 'Gratis',
     plans: {
       free: { name: 'Free', price: '0 €', items: ['50 Leads im Monat', '1 Gate: ein Webhook mit eigenem Kundenprofil', 'Webhook-Antwort mit Bewertung, Route und Beleg', 'Weiterleitung an Webhook oder Slack'], cta: 'Gratis-Webhook holen' },
-      pro: { name: 'Pro', price: '39 €', items: ['5.000 Leads im Monat', '3 Gates, zum Beispiel je Formular', 'HubSpot-Sync in Kontaktfelder', 'Eigene Schwellen und ein Ziel je Route'], cta: 'Pro starten' },
+      pro: { name: 'Pro', price: '39 €', items: ['5.000 Leads im Monat', '3 Gates, zum Beispiel je Formular', 'HubSpot-Sync in Kontaktfelder (Beta)', 'Eigene Schwellen und ein Ziel je Route'], cta: 'Pro starten' },
       agency: { name: 'Agency', price: '119 €', items: ['30.000 Leads im Monat', '25 Gates, eines je Kunde', 'Eigenes HubSpot-Portal für jedes Gate', 'Alles aus Pro'], cta: 'Agency starten' },
     },
     note: 'Jederzeit zum Monatsende kündbar. USt-IdNr. im Checkout möglich. Nur für Unternehmen. Mit der Bestellung akzeptieren Sie die <a href="/de/terms">AGB</a> und den <a href="/de/dpa">Vertrag zur Auftragsverarbeitung</a>.',
@@ -102,7 +102,7 @@ export default {
     ['Was bedeuten 90 %?', 'So wahrscheinlich hält das Modell eine Aussage wie „Der Absender passt zum Kundenprofil“ für zutreffend. Es ist keine Prognose, ob ein Geschäft zustande kommt. Nutzen Sie den Wert, um zu entscheiden, wer zuerst eine Antwort bekommt.'],
     ['Welche Sprachen funktionieren?', 'Wir testen Deutsch und Englisch. Andere Sprachen können funktionieren, sind aber nicht gemessen.'],
     ['Was passiert, wenn die Bewertung ausfällt?', 'Sie erhalten trotzdem eine Antwort: Der Lead ist als unbewertet markiert und geht zur Prüfung. Antwortet eines Ihrer Ziele nicht, versuchen wir es bis zu dreimal und verwerfen die Nachricht dann, weil wir keinen Lead-Text speichern. Lassen Sie das Original deshalb in Ihrem Formular-Tool gespeichert.'],
-    ['Gibt es eine HubSpot-App?', 'Der HubSpot-Sync läuft heute mit einem Service-Key aus Ihrem eigenen HubSpot-Konto, in jedem HubSpot-Tarif, der das Anlegen erlaubt. Ein Eintrag im HubSpot Marketplace ist geplant.'],
+    ['Gibt es eine HubSpot-App?', 'Noch nicht im Marketplace. Der HubSpot-Sync ist in der Beta und verbindet sich mit einem Service-Key aus Ihrem eigenen HubSpot-Konto. Er folgt der veröffentlichten API-Beschreibung von HubSpot und ist gegen eine Simulation davon getestet, noch nicht in einem echten HubSpot-Konto. Beim Speichern des Schlüssels entstehen die Kontaktfelder sofort. So sehen Sie gleich, ob es bei Ihnen funktioniert.'],
     ['Darf ich das für Bewerbungen oder Kreditentscheidungen nutzen?', 'Nein. InboundGate sortiert geschäftliche Anfragen. Für Entscheidungen über Personen, etwa bei Einstellung, Kredit oder Versicherung, ist es nicht gedacht.'],
     ['Wie kündige ich?', 'Unter Meine Gates auf Abrechnung klicken und dort kündigen. Der Tarif läuft bis zum Ende des bezahlten Monats, danach gilt wieder Free.'],
   ],

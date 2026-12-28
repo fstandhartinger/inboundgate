@@ -38,7 +38,7 @@ export function docs(lang) {
     ['Wo Sie die URL eintragen', table(g.table)],
     ['Ziele', `<p>In <a href="/de/app">Meine Gates</a> tragen Sie ein Ziel für alle Leads ein, ab Pro zusätzlich eines je Route. Slack-Webhook-Adressen erkennen wir und schicken eine lesbare Nachricht. Andere Ziele erhalten die Antwort von oben und Ihre Originaldaten im Feld <code>lead</code>.</p><p>Antwortet ein Ziel nicht, versuchen wir es bis zu dreimal innerhalb von etwa einer Minute.</p>`],
     ['Signatur prüfen', `<p>Der Header <code>X-InboundGate-Signature</code> enthält Zeit und HMAC-SHA256 über <code>Zeit.Body</code>. Den Schlüssel finden Sie im Gate.</p>${code(sig)}`],
-    ['HubSpot', `<p>Ab Pro. Service-Key mit Kontakt-Berechtigungen anlegen, im Gate einfügen, fertig. <a href="/de/hubspot-ai-lead-scoring">Schritt für Schritt</a>.</p>`],
+    ['HubSpot (Beta)', `<p>Ab Pro. Service-Key mit Kontakt-Berechtigungen anlegen, im Gate einfügen, fertig. <a href="/de/hubspot-ai-lead-scoring">Schritt für Schritt</a>.</p>`],
     ['Schwellen', `<p>Heiß ist ein Lead, wenn Passung und Kaufabsicht mindestens 70 % erreichen. „Kein Lead“ gilt ab 80 % für Spam, Werbung, Bewerbung oder Studium. Unter 40 % Kaufabsicht geht ein Lead in „Später nachfassen“ (<code>nurture</code>), alles andere zur Prüfung. Bestandskunden gehen immer zur Prüfung. Die ersten beiden Schwellen ändern Sie ab Pro selbst.</p>`],
     ['Limits', `<p>Free ${PLANS.free.leads}, Pro ${PLANS.pro.leads.toLocaleString('de')}, Agency ${PLANS.agency.leads.toLocaleString('de')} Leads je Kalendermonat (UTC). Je Gate sind 60 Anfragen pro Minute möglich, darüber antworten wir mit Status 429.</p>`],
   ] : [
@@ -47,7 +47,7 @@ export function docs(lang) {
     ['Where to paste the URL', table(g.table)],
     ['Targets', `<p>In <a href="/app">My gates</a> you set one target for all leads and, from Pro, one per route. We recognise Slack webhook addresses and send a readable message. Other targets receive the answer above plus your original data in the field <code>lead</code>.</p><p>If a target does not answer we try up to three times within about one minute.</p>`],
     ['Check the signature', `<p>The header <code>X-InboundGate-Signature</code> holds the time and an HMAC-SHA256 over <code>time.body</code>. The key is shown in your gate.</p>${code(sig)}`],
-    ['HubSpot', `<p>From Pro. Create a service key with contact scopes, paste it into your gate, done. <a href="/hubspot-ai-lead-scoring">Step by step</a>.</p>`],
+    ['HubSpot (beta)', `<p>From Pro. Create a service key with contact scopes, paste it into your gate, done. <a href="/hubspot-ai-lead-scoring">Step by step</a>.</p>`],
     ['Thresholds', `<p>A lead is Hot when fit and buying intent both reach 70%. It is “Not a lead” from 80% for spam, pitch, job or student. Below 40% buying intent it goes to Nurture, everything else to Review. Existing customers always go to Review. You can change the first two thresholds from Pro.</p>`],
     ['Limits', `<p>Free ${PLANS.free.leads}, Pro ${PLANS.pro.leads.toLocaleString('en')}, Agency ${PLANS.agency.leads.toLocaleString('en')} leads per calendar month (UTC). Each gate takes 60 requests a minute; above that we answer with status 429.</p>`],
   ];
