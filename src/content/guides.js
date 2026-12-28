@@ -54,7 +54,7 @@ export const guides = {
       h1: 'AI lead scoring for HubSpot forms, without upgrading to Professional', lead: 'HubSpot’s own scoring tool is available in Marketing Hub and Sales Hub Professional and Enterprise. InboundGate reads the message itself and writes fit, intent and the proof sentence into your contact fields.',
       table: { head: ['', 'InboundGate Pro', 'HubSpot lead scoring'], rows: [
         ['Needs', 'A HubSpot account with a service key', 'Marketing Hub Professional for contact scores. Sales Hub Professional scores deals and companies'],
-        ['List price', '€39 a month plus VAT', 'Marketing Hub Professional from $800 a month billed annually ($890 monthly), plus $3,000 onboarding'],
+        ['List price', '€39 a month plus VAT', 'Marketing Hub Professional from $800 a month billed annually ($890 paid monthly with an annual commitment), plus $3,000 onboarding'],
         ['Scores by', 'The meaning of the message against your customer profile', 'Contact properties and activity, with rules or AI suggestions'],
         ['Works from the first lead', 'Yes', 'With rules you set up first'],
         ['Shows the reason', 'Original sentence stored in a contact field', 'Score history by rule'],
@@ -74,7 +74,7 @@ export const guides = {
       h1: 'KI-Lead-Scoring für HubSpot-Formulare, ohne Upgrade auf Professional', lead: 'Das eigene Scoring von HubSpot gibt es in Marketing Hub und Sales Hub ab Professional. InboundGate liest die Nachricht selbst und schreibt Passung, Kaufabsicht und den Beleg-Satz in Ihre Kontaktfelder.',
       table: { head: ['', 'InboundGate Pro', 'HubSpot Lead-Scoring'], rows: [
         ['Voraussetzung', 'HubSpot-Konto mit Service-Key', 'Marketing Hub Professional für Kontakt-Scores. Sales Hub Professional bewertet Deals und Unternehmen'],
-        ['Listenpreis', '39 € im Monat zzgl. USt.', 'Marketing Hub Professional ab 800 $ im Monat bei Jahreszahlung (monatlich 890 $), dazu 3.000 $ Onboarding'],
+        ['Listenpreis', '39 € im Monat zzgl. USt.', 'Marketing Hub Professional ab 800 $ im Monat bei Jahreszahlung (890 $ bei Monatszahlung mit Jahresbindung), dazu 3.000 $ Onboarding'],
         ['Bewertet nach', 'Inhalt der Nachricht gegen Ihr Kundenprofil', 'Kontakteigenschaften und Aktivität, mit Regeln oder KI-Vorschlägen'],
         ['Ab dem ersten Lead nutzbar', 'Ja', 'Mit vorher angelegten Regeln'],
         ['Zeigt den Grund', 'Originalsatz in einem Kontaktfeld', 'Verlauf je Regel'],

@@ -57,7 +57,7 @@ export default {
     rows: [
       ['InboundGate', 'Pro: 5,000 leads, webhook, HubSpot sync (beta), your own customer profile', '€39 a month'],
       ['Clay', 'Growth: the first plan with webhooks and CRM sync', '$446 a month billed annually, $495 monthly', 'https://www.clay.com/pricing'],
-      ['HubSpot contact scoring', 'Marketing Hub Professional, plus $3,000 onboarding', 'from $800 a month billed annually, $890 monthly', 'https://www.hubspot.com/pricing/marketing/professional'],
+      ['HubSpot contact scoring', 'Marketing Hub Professional, plus $3,000 onboarding', 'from $800 a month billed annually, or $890 paid monthly with an annual commitment', 'https://www.hubspot.com/pricing/marketing/professional'],
     ],
     note: 'Vendor pricing pages read on 28 December 2026. Our price is monthly without a commitment and excludes VAT.', source: 'source',
   },

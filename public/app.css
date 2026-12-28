@@ -70,3 +70,4 @@ article{padding-top:36px}article>.wrap h1{margin-top:12px}.crumb{font-size:.9rem
 article.wrap.prose{padding-top:44px}.plan-row .acts{margin-left:auto}.acts>p:empty{display:none}article .btn+.fine{display:inline-block;margin-left:12px}
 @media(max-width:860px){article.wrap.prose{padding-top:28px}article .btn+.fine{display:block;margin:10px 0 0}.plan-row .acts{margin-left:0}}
 @media(max-width:860px){.wrap.manage{padding-top:28px;padding-bottom:48px}}
+@media(min-width:861px){.msgs:has(>li:only-child){grid-template-columns:1fr}}
