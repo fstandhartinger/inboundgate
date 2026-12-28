@@ -56,11 +56,10 @@ export default {
     head: ['Tool', 'First plan that fits', 'List price'],
     rows: [
       ['InboundGate', 'Pro: 5,000 leads, webhook, HubSpot sync, your own customer profile', '€39 a month'],
-      ['Clay', 'Growth: the first plan with webhooks and CRM sync', '$446 a month', 'https://www.clay.com/pricing'],
-      ['HubSpot lead scoring', 'Marketing Hub Professional, plus $3,000 onboarding', 'from $800 a month', 'https://www.hubspot.com/pricing/marketing/professional'],
-      ['HubSpot lead scoring', 'Sales Hub Professional, plus $1,500 onboarding', 'from $90 a seat a month', 'https://www.hubspot.com/pricing/sales/professional'],
+      ['Clay', 'Growth: the first plan with webhooks and CRM sync', '$446 a month billed annually, $495 monthly', 'https://www.clay.com/pricing'],
+      ['HubSpot contact scoring', 'Marketing Hub Professional, plus $3,000 onboarding', 'from $800 a month billed annually, $890 monthly', 'https://www.hubspot.com/pricing/marketing/professional'],
     ],
-    note: 'Vendor pricing pages read on 28 December 2026. Prices may differ by billing period. Our prices exclude VAT.', source: 'source',
+    note: 'Vendor pricing pages read on 28 December 2026. Our price is monthly without a commitment and excludes VAT.', source: 'source',
   },
   how: {
     h2: 'Live in three steps',
@@ -74,14 +73,14 @@ export default {
   quality: {
     h2: 'Checked against labelled messages',
     p: 'We ran {n} invented form messages in English and German through the live service. They were written and labelled before the run by a separate process that never saw our scoring rules.',
-    items: { hot: 'of the clearly hot leads were not lost: they landed in Hot or Review', junk: 'of pitches, applications, surveys and spam were kept away from Hot', precision: 'of the leads marked Hot were labelled as buyers with high intent', ms: 'median model time per lead' },
+    items: { junk: 'pitches, applications, surveys and spam messages were kept out of Hot', precision: 'leads marked Hot were labelled as buyers with high intent', hot: 'clearly hot leads went to Hot. The other five named a budget but wrote about later, and went to Nurture', ms: 'median model time per lead' },
     note: 'Measured on {date} with standard settings. Scores say how likely a statement about the text is true. They do not predict whether a deal closes.',
   },
   pricing: {
     h2: 'One flat price, no seats',
     per: 'a month', net: 'plus VAT', free: 'Free',
     plans: {
-      free: { name: 'Free', price: '€0', items: ['50 leads a month', '1 gate with your own customer profile', 'Webhook answer with score, route and proof', 'Push to a webhook or Slack'], cta: 'Get a free webhook' },
+      free: { name: 'Free', price: '€0', items: ['50 leads a month', '1 gate: a webhook with your own customer profile', 'Webhook answer with score, route and proof', 'Push to a webhook or Slack'], cta: 'Get a free webhook' },
       pro: { name: 'Pro', price: '€39', items: ['5,000 leads a month', '3 gates, for example one per form', 'HubSpot sync to contact fields', 'Own thresholds and a target per route'], cta: 'Start Pro' },
       agency: { name: 'Agency', price: '€119', items: ['30,000 leads a month', '25 gates, one per client', 'A separate HubSpot portal for every gate', 'Everything in Pro'], cta: 'Start Agency' },
     },
@@ -102,7 +101,7 @@ export default {
     ['Do I need past deals or training data?', 'No. You describe your ideal customer in a few sentences and the scoring works from the first message. If you change the text, the next lead is scored by the new rule.'],
     ['What does a score of 90 % mean?', 'It is the probability the model gives to a statement such as “this sender matches the customer profile”. It is not a forecast that the deal closes. Use it to decide who gets a reply first.'],
     ['Which languages work?', 'We test English and German. Other languages can work, but we have not measured them.'],
-    ['What happens if the scoring service is down?', 'The lead is still forwarded, marked as unscored and routed to Review. You do not lose a request.'],
+    ['What happens if the scoring service is down?', 'You still get an answer: the lead is marked as unscored and routed to Review. If a target of yours does not respond, we try up to three times and then drop the message, because we store no lead text. So keep the original submission in your form tool.'],
     ['Is there a HubSpot app?', 'HubSpot sync works today with a service key from your own HubSpot account, on every HubSpot plan that lets you create one. A listing in the HubSpot Marketplace is planned.'],
     ['Can I use this for job applications or credit decisions?', 'No. InboundGate sorts business enquiries. It is not made for decisions about people, such as hiring, credit or insurance.'],
     ['How do I cancel?', 'Open My gates, choose Billing and cancel there. The plan runs to the end of the paid month, then you are back on Free.'],

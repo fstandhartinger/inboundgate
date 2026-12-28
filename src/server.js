@@ -151,12 +151,13 @@ async function decide(g, lead) {
   if (!fields.some((f) => String(f.value).trim())) return { result: { ok: true, scored: false, reason: 'no_text', message: 'No form text found, nothing was counted.' } };
   const id = 'dec_' + token(12);
   const out = { id, gate: g.name, route: 'review', scored: false };
+  await q(`UPDATE accounts SET seen_at=now() WHERE id=$1 AND seen_at < now() - interval '1 day'`, [g.account_id]); // a used webhook keeps its account alive
   const quota = await takeQuota(g.account_id, plan.leads);
   if (!quota.ok) out.reason = 'monthly_limit';
   else {
     try {
       const s = await scoreLead({ icp: g.icp, fields, thresholds: paid ? { hot: g.hot, junk: g.junk } : {} });
-      if (s) Object.assign(out, { route: s.route, scored: true, scores: s.scores, kind: s.kind, evidence: s.evidence, model_ms: s.model_ms, total_ms: s.total_ms });
+      if (s) Object.assign(out, { route: s.route, scored: true, scores: s.scores, kind: s.kind, evidence: s.evidence, ...(s.truncated ? { truncated: true } : {}), model_ms: s.model_ms, total_ms: s.total_ms });
       else { out.reason = 'no_text'; await refundQuota(g.account_id); }
     } catch (e) { out.reason = 'scoring_unavailable'; log('hook.unscored', { gate: g.id, error: e.message }); await refundQuota(g.account_id); }
   }

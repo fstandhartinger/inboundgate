@@ -78,9 +78,7 @@ export async function scoreLead({ icp, fields, thresholds }) {
   const t0 = performance.now();
   const seg = segments(fields);
   if (!seg.length) return null;
-  const message = [];
-  let size = 0;
-  for (const s of seg) { if (size > 9000) break; size += s.text.length; message.push(s.text); }
+  const message = seg.map((s) => s.text);
   const lines = Object.fromEntries(message.map((m, i) => [`line_${i + 1}`, m.slice(0, 400)]));
   const quoteQ = (what) => ({ type: 'choice', instructions: what, criteria: { ...lines, none: NONE } });
   const state = { ideal_customer: icp, message: message.join('\n') };
@@ -107,6 +105,7 @@ export async function scoreLead({ icp, fields, thresholds }) {
   return {
     route, scores, kind: a.answers.kind.choice,
     evidence: { intent: scores.buying_intent >= 0.3 ? pick('intent', 0.35) : null, sender: pick('sender', 0.35) },
+    ...(seg.truncated ? { truncated: true } : {}),
     model_ms: a.ms, total_ms: Math.round(performance.now() - t0),
   };
 }

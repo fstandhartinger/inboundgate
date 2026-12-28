@@ -63,22 +63,30 @@ export function mask(s) {
     .replace(PHONE, (m) => (isPhone(m) ? '[phone number]' : m));
 }
 
-/** Text lines for the model (masked) next to the original line for the quote. */
+/** Cuts an overlong sentence at word boundaries, so that nothing of it is dropped and every piece can be quoted in full. */
+function pieces(x, max = 340) {
+  const out = [];
+  while (x.length > max) { let i = x.lastIndexOf(' ', max); if (i < max / 2) i = max; out.push(x.slice(0, i).trim()); x = x.slice(i).trim(); }
+  if (x) out.push(x);
+  return out;
+}
+export const MAX_TEXT = 10_000;
+/** Text lines for the model (masked) next to the original line for the quote. `truncated` is set when a lead has more text than we score. */
 export function segments(fields, max = 48) {
   const out = [];
+  let size = 0;
+  out.truncated = false;
   for (const { label, value } of fields) {
     const v = clean(value ?? '');
     if (!v || NAME.test(label.trim())) continue;
     const parts = v.length < 90 && !/\n/.test(v) ? [v] : v.split(/(?<=[.!?…])\s+(?=[\p{Lu}\d"'„(¿¡])|\n+/u);
-    parts.map((x) => x.trim()).filter(Boolean).forEach((x) => {
-      if (out.length >= max) { // keep everything, glue the overflow to the last line
-        const l = out[out.length - 1];
-        l.text = (l.text + ' ' + mask(x)).slice(0, 2500);
-        return;
-      }
-      const lbl = label && !/^(message|nachricht|text|comment|kommentar)$/i.test(label) ? label.replace(/[_-]+/g, ' ').slice(0, 80) + ': ' : '';
-      out.push({ text: lbl + mask(x).slice(0, 1200), quote: x.slice(0, 400) });
-    });
+    const lbl = label && !/^(message|nachricht|text|comment|kommentar)$/i.test(label) ? label.replace(/[_-]+/g, ' ').slice(0, 80) + ': ' : '';
+    for (const x of parts.flatMap((p) => pieces(p.trim()))) {
+      if (size + x.length > MAX_TEXT) { out.truncated = true; return out; }
+      size += x.length;
+      if (out.length >= max) out[out.length - 1].text += ' ' + mask(x); // keep everything, glue the overflow to the last line
+      else out.push({ text: lbl + mask(x), quote: x });
+    }
   }
   return out;
 }

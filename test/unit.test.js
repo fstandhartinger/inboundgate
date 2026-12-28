@@ -40,3 +40,12 @@ test('destinations cannot point inside', () => {
   assert.ok(checkUrl('https://hooks.slack.com/services/x'));
 });
 test('sealed values open again', () => { const s = seal('geheim ü'); assert.notEqual(s, 'geheim ü'); assert.equal(open(s), 'geheim ü'); });
+
+test('long sentences and long leads: nothing is dropped silently', () => {
+  const long = 'we are looking at many options and ' .repeat(60) + 'please send a quote for 20,000 euros';
+  const a = segments([{ label: 'message', value: long }]);
+  assert.ok(a.length > 4 && !a.truncated && a.every((x) => x.quote.length <= 340)); assert.equal(a.map((x) => x.quote).join(' '), long.trim()); assert.match(a.at(-1).quote, /20,000 euros$/);
+  const lines = segments([{ label: 'message', value: Array.from({ length: 190 }, (_, i) => `Line number ${i} of a list`).join('\n') }]);
+  assert.equal(lines.length, 48); assert.match(lines.at(-1).text, /number 189/);
+  assert.equal(segments([{ label: 'message', value: 'word '.repeat(4000) }]).truncated, true);
+});

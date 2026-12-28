@@ -28,7 +28,7 @@ export async function checkout(acc, plan, lang, agree) {
   const s = await stripe('POST', '/checkout/sessions', {
     mode: 'subscription', locale: lang, client_reference_id: acc.id,
     line_items: { 0: { price: cfg.prices[plan], quantity: 1 } },
-    automatic_tax: { enabled: true }, billing_address_collection: 'required', tax_id_collection: { enabled: true },
+    automatic_tax: { enabled: true }, adaptive_pricing: { enabled: false }, billing_address_collection: 'required', tax_id_collection: { enabled: true },
     ...(acc.stripe_customer ? { customer: acc.stripe_customer, customer_update: { address: 'auto', name: 'auto' } } : acc.email ? { customer_email: acc.email } : {}),
     custom_text: { submit: { message: agree } },
     metadata: { app: 'inboundgate', plan }, subscription_data: { metadata: { app: 'inboundgate', account: acc.id, plan } },

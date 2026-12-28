@@ -92,6 +92,14 @@ if (!DB) { test('http tests need TEST_DATABASE_URL', { skip: true }, () => {}); 
     jar = ''; assert.equal((await call('GET', '/api/me')).s, 401); assert.equal((await call('POST', '/api/open', { key: 'wrong' })).s, 401); assert.equal((await call('POST', '/api/open', { key: mine.split('=')[1] })).s, 200);
     jar = mine; await call('POST', '/api/account/delete', {}); assert.equal((await fetch(gate.url, { method: 'POST', body: '{}' })).status, 404); assert.equal((await pool.query('SELECT count(*)::int n FROM acceptances')).rows[0].n, 2);
   });
+  test('a webhook in use keeps its account; an unused one is removed after 90 days', async () => {
+    const old = jar; jar = ''; const o = await call('POST', '/api/gates', { icp: ICP, agree: true });
+    const { cleanup } = await import('../src/db.js');
+    const age = () => pool.query(`UPDATE accounts SET seen_at=now() - interval '100 days' WHERE id=(SELECT account_id FROM gates WHERE id=$1)`, [o.d.gate.id]);
+    const left = async () => (await pool.query('SELECT 1 FROM gates WHERE id=$1', [o.d.gate.id])).rowCount;
+    await age(); await fetch(o.d.gate.url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"message":"We want a demo next week"}' }); await cleanup(); assert.equal(await left(), 1);
+    await age(); await cleanup(); assert.equal(await left(), 0); jar = old;
+  });
   test('internal numbers need the token; own and bot traffic is not counted', async () => {
     assert.equal((await call('GET', '/internal/funnel')).s, 404);
     const ua = { 'user-agent': 'Mozilla/5.0 (X11) Firefox/140' }; await call('GET', '/?utm_source=Test', null, ua); await call('GET', '/', null, { ...ua, cookie: 'ig_int=1' }); await call('GET', '/', null, { 'user-agent': 'Googlebot' }); await new Promise((r) => setTimeout(r, 100));
