@@ -5,6 +5,7 @@ const { fieldsOf, segments, mask, emailOf } = await import('../src/extract.js');
 const { routeOf } = await import('../src/score.js');
 const { isPrivate, checkUrl } = await import('../src/deliver.js');
 const { seal, open } = await import('../src/util.js');
+const { extractAddress, encodeHeader, formatMime } = await import('../src/mail.js');
 
 test('Typeform payload', () => {
   const f = fieldsOf({ event_id: 'x', form_response: { definition: { fields: [{ id: 'a', title: 'Company' }, { id: 'b', title: 'What do you need?' }] }, answers: [{ type: 'text', text: 'Acme', field: { id: 'a' } }, { type: 'choice', choice: { label: 'A demo' }, field: { id: 'b' } }, { type: 'email', email: 'jo@acme.example', field: { id: 'c', ref: 'email' } }] } });
@@ -49,4 +50,19 @@ test('long sentences and long leads: nothing is dropped silently', () => {
   assert.ok(lines.length <= 48); assert.match(lines.at(-1).quote, /number 189/); assert.ok(lines.every((x) => x.quote.length < 400));
   assert.equal(lines.map((x) => x.quote).join(' ').match(/number/g).length, 190);
   assert.equal(segments([{ label: 'message', value: 'word '.repeat(4000) }]).truncated, true);
+});
+
+test('SES MIME formatting encodes non-ASCII subjects, dot-stuffs body and rejects header injection', () => {
+  assert.equal(extractAddress('InboundGate <login@mail.decisionmodels.io>'), 'login@mail.decisionmodels.io');
+  assert.throws(() => extractAddress('bad\r\naddress@example.com'));
+  assert.match(encodeHeader('Ihr Zugangslink für InboundGate'), /^=\?UTF-8\?B\?/);
+  assert.equal(encodeHeader('Your InboundGate access link'), 'Your InboundGate access link');
+  const mime = formatMime({
+    from: 'InboundGate <login@mail.decisionmodels.io>',
+    to: 'user@example.com',
+    replyTo: 'info@decisionmodels.io',
+    subject: 'Ihr Zugangslink für InboundGate',
+    text: 'Line 1\n.dotline\nLine 3',
+  });
+  assert.match(mime, /\r\n\r\nLine 1\r\n\.\.dotline\r\nLine 3\r\n\.\r\n$/);
 });

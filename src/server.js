@@ -364,7 +364,7 @@ const server = http.createServer((req, res) => {
 server.requestTimeout = 30_000;
 
 await migrate();
-server.listen(cfg.port, () => log('start', { port: cfg.port, pages: pages.size, billing: !!cfg.stripeKey, mail: !!cfg.resendKey }));
+server.listen(cfg.port, () => log('start', { port: cfg.port, pages: pages.size, billing: !!cfg.stripeKey, mail: !!(cfg.sesUser && cfg.sesPass) || !!cfg.resendKey }));
 let syncing = false;
 const sync = async () => { if (syncing || !cfg.stripeKey) return; syncing = true; try { await syncAll((id) => mailLink(id, null, true).catch(() => log('mail.error'))); } catch (e) { log('billing.sync_error', { code: e.code }); } finally { syncing = false; } };
 setInterval(sync, 60_000).unref(); sync();
